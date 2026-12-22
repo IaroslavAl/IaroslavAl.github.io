@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Нарды с нуля</title>
+<meta name="claude:search" content="Интерактивный гайд по нардам для новичков и детей на русском: длинные и короткие нарды (backgammon). Анимированная доска шаг за шагом показывает расстановку, ходы, правила и выброс, а для начала, середины и финиша партии даёт вопросы к себе и простую стратегию. Есть задачи «какой ход лучше?» и ответы на спорные ситуации. Спокойный светлый вид с шалфейными и песочными тонами, есть тёмная тема.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Понятный гайд по длинным и коротким нардам с анимированной доской: правила, этапы партии и простая стратегия."><meta name="theme-color" content="#f3f5f2" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#131715" media="(prefers-color-scheme: dark)"><meta name="apple-mobile-web-app-title" content="Нарды">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f2,#131715);--card:light-dark(#fff,#1d2320);--fill:light-dark(#e6ebe6,#29312d);--ink:light-dark(#1f2a25,#e9efeb);--soft:light-dark(#5d6b64,#a3b1a9);--acc:light-dark(#2f6b57,#8fcbb3);--btn:light-dark(#2f6b57,#a5d9c4);--onbtn:light-dark(#fff,#12211a);--warn:light-dark(#fbeae3,#3a2821);--warnink:light-dark(#8c3f22,#f3b79f);--line:light-dark(#dfe5e0,#303934);
+--frame:light-dark(#d8c6aa,#4b4336);--field:light-dark(#f1e7d6,#8b7f6b);--num:light-dark(#6d5a3d,#e0d3bd);--p1:light-dark(#a9c3b5,#587c6d);--p2:light-dark(#dcbc9c,#ad8c6b);--slot:light-dark(#c8b393,#38322a);--hot:light-dark(#f2a27f,#d98662);--arr:light-dark(#dd6b42,#ffab87);--no:light-dark(#c4424f,#ff8f98);--halo:light-dark(#fff,#221e18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:84px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Onest,-apple-system,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.12;letter-spacing:-.022em;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,38px)}h3{font-size:21px;letter-spacing:-.012em}b{font-weight:600}
+p{margin:0}button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:0;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.band{padding:clamp(32px,4.5vw,60px) max(16px,calc((100vw - 1120px)/2))}
+.two{display:grid;gap:22px 48px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}}
+.txt{display:grid;gap:16px;align-content:start}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#top{padding-bottom:28px}
+.lead{color:var(--soft);font-size:18px}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:var(--fill);padding:4px;border-radius:16px}
+.pick button{background:none;border-radius:12px;padding:9px 12px;line-height:1.3;color:var(--soft);transition:background .2s}
+.pick b{display:block;font-size:17px;color:var(--ink)}.pick span{font-size:14px}
+.pick [aria-pressed=true]{background:light-dark(#fff,#46534c);box-shadow:0 1px 4px #1f2a2522}
+.stages{display:grid;background:var(--card);border-radius:18px;overflow:hidden}
+.stages a{color:var(--ink);text-decoration:none;display:grid;grid-template-columns:minmax(0,1fr) 10px;gap:2px 12px;padding:12px 18px;align-items:center;line-height:1.35}
+.stages a+a{border-top:1px solid var(--line)}.stages a span{color:var(--soft);font-size:15px;grid-column:1}
+.stages a::after{content:"";width:8px;height:8px;border:solid var(--soft);border-width:2px 2px 0 0;transform:rotate(45deg);grid-area:1/2/3/3}
+.stages a:hover{background:var(--fill)}
+@media(max-width:859px){#top{gap:18px}#top>.txt{display:contents}#top h1{order:0}#top .lead{order:1;margin-top:-8px}#top .pick{order:2}#top>.scene{order:3}#top .now{order:4;margin-top:10px}}
+nav{position:sticky;top:8px;z-index:5;width:fit-content;max-width:calc(100% - 16px);margin:0 auto;display:flex;gap:2px;overflow-x:auto;padding:4px;border-radius:99px;background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 2px 14px #1f2a251f;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;color:var(--soft);text-decoration:none;padding:10px 14px;font-size:15px;font-weight:500;border-radius:99px;min-height:44px}nav a:hover{color:var(--ink)}nav a.on{background:var(--btn);color:var(--onbtn)}
+.scene{display:grid;gap:0;background:var(--card);border-radius:24px;padding:10px;box-shadow:0 6px 28px #1f2a2512}
+svg{display:block;width:100%;height:auto;border-radius:16px}
+.ck{transition:transform .55s cubic-bezier(.3,.7,.2,1)}
+.cap{padding:14px 8px 10px;min-height:128px}
+@media(min-width:860px){.cap{min-height:102px}}
+.ctl{display:flex;gap:8px;align-items:center;padding:0 2px 2px}
+.ctl button,.rolls button{background:var(--fill);border-radius:14px;padding:8px 16px;font-weight:500}
+.ctl .next{background:var(--btn);color:var(--onbtn);font-weight:600;flex:1;max-width:240px}
+.ctl button:disabled{opacity:.4;cursor:default}.ctl span{margin-left:auto;font-size:14px;color:var(--soft);padding-right:6px;white-space:nowrap}
+ul.rules{margin:0;padding:0;list-style:none;display:grid;gap:14px}ul.rules li{padding-left:24px;position:relative}
+ul.rules li::before{content:"";position:absolute;left:0;top:8px;width:10px;height:10px;border-radius:50%;background:var(--hot)}
+.goal{font-size:20px;line-height:1.4}.goal b{color:var(--acc)}
+.here{color:var(--soft)}
+ol.q{margin:0;padding:4px 18px;list-style:none;counter-reset:q;background:var(--card);border-radius:20px}
+ol.q li{counter-increment:q;display:grid;grid-template-columns:40px minmax(0,1fr);padding:14px 0}ol.q li+li{border-top:1px solid var(--line)}
+ol.q li div{color:var(--soft)}
+ol.q li::before{content:counter(q);width:28px;height:28px;border-radius:50%;background:var(--fill);color:var(--acc);display:grid;place-items:center;font-weight:600;font-size:15px}
+ol.q b{display:block;color:var(--ink)}
+.err{background:var(--warn);color:var(--warnink);border-radius:18px;padding:14px 18px}
+.wide{display:grid;gap:18px;margin-top:44px}.wide>*{min-width:0}
+.rolls{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}.rolls button{padding:8px 4px;background:var(--card)}.rolls [aria-pressed=true]{background:var(--btn);color:var(--onbtn)}
+.risk{display:grid;gap:6px;background:var(--card);border-radius:20px;padding:18px}.risk div{display:grid;grid-template-columns:86px minmax(0,1fr) 42px;gap:10px;align-items:center;font-size:15px}
+.risk i{height:14px;background:var(--p1);border-radius:99px;display:block}.risk .hot i{background:var(--hot)}
+.quiz{display:grid;gap:48px;margin-top:26px}
+.opt{display:grid;gap:8px}.opt button{text-align:left;background:var(--card);border-radius:16px;padding:12px 16px;font-weight:500;box-shadow:inset 0 0 0 1px var(--line)}
+.opt .ok{box-shadow:inset 0 0 0 2px var(--acc)}.opt .no{box-shadow:inset 0 0 0 2px var(--no)}
+.why{min-height:78px;color:var(--soft)}
+.faq{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));margin-top:24px}.faq div{background:var(--card);border-radius:20px;padding:18px}.faq h3{font-size:18px;line-height:1.25;margin-bottom:6px}.faq p{color:var(--soft)}
+#memo{padding-bottom:80px}#memo ol{margin:24px 0 0;padding:6px 22px;list-style:none;background:var(--btn);color:var(--onbtn);border-radius:24px}
+#memo li{padding:15px 0;display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:2px 16px;align-items:baseline}#memo li+li{border-top:1px solid color-mix(in srgb,var(--onbtn) 22%,transparent)}#memo li b{font-size:20px}
+@media(max-width:560px){#memo li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="top" class="band two">
+ <div class="txt">
+  <h1>Нарды с нуля</h1>
+  <p class="lead">Учимся ходить и сразу думать на победу. Положите телефон рядом с доской, жмите «Дальше» и повторяйте.</p>
+  <div class="pick" role="group" aria-label="Вид нард">
+   <button id="m-long" data-m="long"><b>Длинные</b><span>Проще, для начала</span></button>
+   <button id="m-short" data-m="short"><b>Короткие</b><span>Шашки можно бить</span></button>
+  </div>
+  <div class="now"><p style="margin-bottom:10px"><b>Уже играете? Где вы сейчас:</b></p><div class="stages" id="stages"></div></div>
+ </div>
+ <div class="scene" data-s="setup"></div>
+</section>
+<nav aria-label="Разделы"><a href="#move">Ход</a><a href="#rules">Главные правила</a><a href="#off">Выброс</a><a href="#start">Начало</a><a href="#middle">Середина</a><a href="#finish">Финиш</a><a href="#quiz">Задачи</a><a href="#faq">Споры</a><a href="#memo">Памятка</a></nav>
+<div id="app"></div>
+<script>
+/*DATA*/
+// Пункты пронумерованы для белых: 24 — старт, 1 — финиш. c — цвет, d — кубики, m — ходы, 'B' — бар, 'O' — выброс
+const HOME6={6:3,5:3,4:3,3:2,2:2,1:2};
+const offSteps=(b1,b2)=>[
+ {t:'Все 15 белых шашек дошли до дома (пункты 1–6). Только теперь их можно снимать с доски.',hl:[1,2,3,4,5,6]},
+ {c:'w',d:[6,3],m:[[6,'O'],[3,'O']],t:'Выпало 6 и 3: снимаем шашку с пункта 6 и шашку с пункта 3.'},
+ {c:'b',d:[5,2],m:b1,t:'Чёрные снимают из своего дома так же: 5 и 2.'},
+ {c:'w',d:[6,4],m:[[6,'O'],[4,'O']],t:'6 и 4: снова снимаем две.'},
+ {c:'b',d:[4,1],m:b2,t:'Чёрные снимают с 4 и 1.'},
+ {c:'w',d:[6,6],m:[[6,'O'],[5,'O'],[5,'O'],[5,'O']],t:'Дубль 6-6, четыре хода! На шестом осталась одна шашка. Сняли её, пункт пуст, и дальше шестёрки снимают с самого дальнего занятого, то есть с 5.'}];
+const G={
+long:{
+ name:'длинные',
+ stages:[['start','На голове ещё стоит стопка шашек'],['middle','Голова почти разобрана, шашки мешают друг другу'],['finish','Соперник уже не мешает дойти домой']],
+ scenes:{
+  setup:{w:{24:15},b:{12:15},s:[
+   {t:'Все 15 своих шашек ставим в одну стопку: в дальний правый угол от себя. Белые сидят снизу, их угол — 24.',hl:[24]},
+   {t:'Чёрные сидят напротив. У них тоже дальний правый угол, только от себя. Эта стопка называется «голова».',hl:[12]},
+   {t:'Белые идут против часовой стрелки: из угла 24 по кругу в свой дом, пункты 1–6.',path:'w',hl:[1,2,3,4,5,6]},
+   {t:'Чёрные идут в ту же сторону, их дом — напротив. Кто первым довёл все шашки домой и снял их с доски, тот победил.',path:'b',hl:[13,14,15,16,17,18]}]},
+  move:{w:{24:15},b:{12:15},s:[
+   {t:'Каждый бросает по одному кубику. У кого больше, тот ходит первым. Дальше бросаем по два кубика.'},
+   {c:'w',d:[5,3],m:[[24,19],[19,16]],t:'Выпало 5 и 3. Это два хода: на 5 и на 3. Здесь обоими сходила одна шашка.'},
+   {c:'b',d:[6,2],m:[[12,6],[6,4]],t:'Чёрные бросили 6 и 2 и тоже провели одну шашку.'},
+   {c:'w',d:[4,1],m:[[24,20],[16,15]],t:'Можно и двумя разными шашками: одна идёт на 4, другая на 1.'},
+   {c:'b',d:[2,2],m:[[12,10],[10,8],[8,6],[4,2]],t:'Одинаковые числа — это дубль. Он даёт не два хода, а четыре! Чёрные сделали четыре хода по 2.'}]},
+  r1:{w:{24:15},b:{12:15},s:[
+   {t:'Правило головы: за один свой ход можно снять с головы только одну шашку.',hl:[24]},
+   {c:'w',d:[6,6],m:[[24,18],[24,18]],bad:[18,12],t:'Исключение — самый первый ход с дублем 6-6, 4-4 или 3-3. Одной шашке мешает голова соперника, поэтому снимаем две.'},
+   {c:'b',d:[4,4],m:[[12,8],[8,4],[12,8],[8,4]],bad:[4,24],t:'У чёрных первый ход и 4-4. Одна шашка упёрлась бы в голову белых, поэтому идут две.'}]},
+  r2:{w:{24:12,20:1,17:1,14:1},b:{12:11,7:1,4:1,2:1,15:1},s:[
+   {c:'w',d:[5,2],bad:[20,15],t:'Белым хочется пойти с 20 на 5. Но на пункте 15 стоит чёрная шашка. Даже одна чужая шашка — стена, вставать нельзя.'},
+   {c:'w',d:[5,2],m:[[24,19],[19,17]],t:'Ищем другой ход: 5 с головы, потом 2. Свои шашки не мешают, на них вставать можно.'}]},
+  r3:{w:{11:1,10:1,9:1,8:1,7:1,6:1,24:6,19:1,17:1,14:1},b:{12:13,3:1,22:1},s:[
+   {t:'Шесть занятых пунктов подряд — это «забор». Кубик даёт максимум 6, поэтому перепрыгнуть его нельзя.',hl:[6,7,8,9,10,11]},
+   {c:'b',d:[5,4],bad:[12,7],t:'Чёрная голова заперта: любой ход с 12 попадает в забор.',hl:[12]},
+   {c:'b',d:[5,4],m:[[3,22],[22,18]],t:'Чёрные ходят тем, что успело пройти вперёд. Запирать сразу все 15 шашек запрещено: хотя бы одна чужая должна быть впереди забора.'}]},
+  off:{w:HOME6,b:{18:4,17:3,16:3,15:2,14:2,13:1},s:offSteps([[17,'O'],[14,'O']],[[16,'O'],[13,'O']])},
+  start:{w:{24:13,18:1,16:1},b:{12:13,7:1,5:1},s:[
+   {c:'w',d:[6,1],t:'Ваш ход: 6 и 1. Остановитесь и задайте себе три вопроса.'},
+   {c:'w',d:[6,1],bad:[16,9],t:'Плохо: убежать одной шашкой с 16 на 9. Голова не уменьшилась, а беглец ничего не строит.'},
+   {c:'w',d:[6,1],m:[[24,18],[18,17]],t:'Хорошо: одна с головы встала на 18, другая шагнула на 17.'},
+   {t:'Теперь 18, 17 и 16 стоят подряд. Это половина забора, и голова стала меньше.',hl:[16,17,18]}]},
+  middle:{w:{11:1,10:1,9:1,8:2,6:1,13:1,14:1,17:1,16:2,24:4},b:{12:8,4:2,3:2,1:1,22:1,20:1},s:[
+   {c:'w',d:[6,2],t:'У чёрных 8 шашек на голове. Перед ними стоят ваши: 11, 10, 9, 8 и 6. Где дырка?',hl:[7]},
+   {c:'w',d:[6,2],m:[[13,7],[16,14]],t:'Шестёрка закрывает дырку на 7. Забор из шести готов!'},
+   {c:'b',d:[5,3],bad:[12,7],m:[[4,23],[23,20]],t:'Восемь чёрных шашек заперты. Соперник тратит броски на остальные и портит свою позицию.'},
+   {t:'Теперь держите забор, а ходите запасными шашками. Когда запасных ходов не останется, открывайте его с дальнего от чёрных края: с пункта 6.',hl:[24,17,16,14]}]},
+  finish:{w:{9:1,6:4,5:4,4:3,3:2,2:1},b:{18:3,17:3,16:3,15:2,14:2,21:1,20:1},s:[
+   {c:'w',d:[3,2],t:'Одна белая ещё не дома. Выпало 3 и 2. Как не потерять ни очка?',hl:[9]},
+   {c:'w',d:[3,2],bad:[9,4],t:'Плохо: пройти ею оба хода, с 9 на 4. Шашка дома, но ничего не снято.'},
+   {c:'w',d:[3,2],m:[[9,6],[2,'O']],t:'Хорошо: тройкой заводим её на 6. Теперь все дома, и двойка сразу снимает шашку!'},
+   {c:'b',d:[5,4],m:[[21,16],[20,16]],t:'Чёрные только закончили заводить шашки.'},
+   {c:'w',d:[6,4],m:[[6,'O'],[4,'O']],t:'А вы уже снимаете по две за бросок.'}]}},
+ move:['Кубики складывать не обязательно: каждый — отдельный ход.','Шашки ходят только вперёд, назад нельзя.','Если можно сыграть оба числа, играем оба. Если только одно из двух — берём большее.','Ходить некуда — ход пропускается.'],
+ rules:[['r1','С головы — по одной','Голова — ваша главная забота. Пока она большая, половина армии спит.'],['r2','Чужая шашка — стена','В длинных нардах никого не бьют. Кто первым занял пункт, тот там и хозяин.'],['r3','Забор из шести','Самое сильное оружие. Даже 4–5 пунктов подряд уже сильно мешают.']],
+ st:{
+  start:{h:'Начало: разбираем голову',here:'Вы здесь, пока на голове больше 5–6 шашек.',goal:'Цель: <b>вывести шашки с головы и поставить их рядом друг с другом.</b>',q:[['Могу снять шашку с головы?','Почти всегда снимаю. Это ход номер один.'],['Могу встать на новый пункт рядом со своими?','Два, три, четыре подряд — будущий забор. Стопка на одном пункте почти бесполезна.'],['Останется ли мне куда пойти на 6 и 5 в следующий раз?','Большие числа застревают первыми. Оставляю для них свободные места.']],err:'убежать вперёд одной шашкой, пока голова стоит.'},
+  middle:{h:'Середина: мешаем и не застреваем',here:'Вы здесь, когда голова почти разобрана и шашки обоих цветов перемешались.',goal:'Цель: <b>построить забор перед чужими шашками и сохранить себе запасные ходы.</b>',q:[['Где чужие шашки, которым ещё идти мимо меня?','Перед ними и строю забор. Позади них он никому не мешает.'],['Какое число закроет дырку в моём заборе?','Если оно выпало, закрываю. Если нет, ставлю шашку за 1–6 пунктов до дырки.'],['Есть ход, который не ломает забор?','Сначала хожу запасными шашками.'],['Меня самого не запирают?','Если перед моими шашками уже 4 чужих пункта подряд, вывожу своих сейчас.']],err:'сломать забор ради красивого длинного хода.'},
+  finish:{h:'Финиш: гонка домой',here:'Вы здесь, когда соперник больше не мешает пройти.',goal:'Цель: <b>не потерять ни одного очка на кубиках.</b>',q:[['Все ли мои шашки дома?','Нет — завожу отстающих. Хватит и пункта 6, вглубь не спешу.'],['Могу одним кубиком завести, а другим уже снять?','Это лучший ход финиша.'],['Все дома: могу снять две?','Снимаю две. Снять шашку почти всегда лучше, чем двигать её внутри дома.'],['Не могу снять?','Двигаю шашку на пустой пункт, чтобы разные числа снова работали.']],err:'двигать шашки внутри дома, пока остальные ещё в пути.'}},
+ quiz:[
+  {w:{24:14,17:1},b:{12:14,4:1},d:[4,3],o:[
+   {n:'17 → 13 → 10',m:[[17,13],[13,10]],t:'Голова не уменьшилась, а шашка убежала одна. Типичная ошибка новичка.'},
+   {n:'24 → 20 и 17 → 14',m:[[24,20],[17,14]],ok:1,t:'Верно! Голова стала меньше, и у вас два занятых пункта вместо одного.'},
+   {n:'24 → 20 → 17',m:[[24,20],[20,17]],t:'Неплохо, голова уменьшилась. Но обе шашки встали на один пункт, а два разных пункта мешают больше.'}]},
+  {w:{10:1,9:1,8:1,7:1,6:1,20:2,18:1,16:2,15:1,14:1,24:3},b:{12:7,11:1,4:2,3:2,1:1,22:1,21:1},d:[2,1],o:[
+   {n:'20 → 18 и 16 → 15',m:[[20,18],[16,15]],ok:1,t:'Верно! Сходили запасными, забор из пяти стоит, чёрным тесно.'},
+   {n:'10 → 8 и 9 → 8',m:[[10,8],[9,8]],t:'Забор развалился с пяти пунктов до трёх. Чёрные выходят на свободу.'}]},
+  {w:{6:2,4:2,2:2,1:4},wo:5,b:{18:2,16:3,15:3,14:2,13:1},bo:4,d:[6,5],o:[
+   {n:'Снять с 6 и снять с 4',m:[[6,'O']],bad:[4,'O'],t:'Так нельзя. На пункте 6 ещё есть шашка, значит пятёрку надо сходить ею. С меньшего пункта снимают, только когда на больших пусто.'},
+   {n:'Снять с 6 и пойти 6 → 1',m:[[6,'O'],[6,1]],ok:1,t:'Верно! Шестёрка снимает. На пятом пусто, но на шестом есть шашка, поэтому она идёт на 5 вперёд.'}]}],
+ faq:[['Можно пропустить ход, если он невыгоден?','Нет. Если ход есть, он обязателен.'],['Кубик встал криво или вылетел с доски?','Перебрасываем оба кубика.'],['На нужном пункте пусто, а я снимаю шашки','Есть шашки на пунктах больше — ходим ими. Нет — снимаем с самого дальнего занятого.'],['Можно встать на одну чужую шашку?','Нет. В длинных нардах не бьют.'],['Можно запереть соперника целиком?','Нет. Хотя бы одна его шашка должна быть впереди забора.'],['Что такое марс?','Соперник не успел снять ни одной шашки. Обычно это победа за 2 очка. О счёте договоритесь до игры.']],
+ memo:[['Голова?','Снимаю с неё шашку, если могу.'],['Рядом?','Ставлю на новый пункт возле своих.'],['Мешаю?','Стою ли я на дороге у соперника?'],['Не застряну?','Будет ли у меня ход на 6 и 5?'],['Пора домой?','Если путь свободен, бегу и не теряю очков.']]
+},
+short:{
+ name:'короткие',
+ stages:[['start','Первые ходы, почти все стоят на старте'],['middle','Шашки бьют друг друга и мешают пройти'],['finish','Армии разошлись, бить больше некого']],
+ scenes:{
+  setup:{w:{24:2,13:5,8:3,6:5},b:{1:2,12:5,17:3,19:5},s:[
+   {t:'Белые сидят снизу. Ставим: 2 шашки на 24, 5 на 13, 3 на 8 и 5 на 6.',hl:[24,13,8,6]},
+   {t:'Чёрные — точное зеркало. Напротив каждой белой стопки стоит такая же чёрная.',hl:[1,12,17,19]},
+   {t:'Белые идут от 24 к 1. Их дом — пункты 1–6, справа внизу.',path:'w',hl:[1,2,3,4,5,6]},
+   {t:'Чёрные идут навстречу, их дом напротив. Кто первым завёл все шашки домой и снял их с доски, тот победил.',path:'b',hl:[19,20,21,22,23,24]}]},
+  move:{w:{24:2,13:5,8:3,6:5},b:{1:2,12:5,17:3,19:5},s:[
+   {t:'Каждый бросает по одному кубику. У кого больше, ходит первым и играет оба этих числа. Дальше каждый бросает два кубика.'},
+   {c:'w',d:[6,5],m:[[24,18],[18,13]],t:'Выпало 6 и 5. Это два хода. Здесь обоими сходила одна шашка и пришла к своим.'},
+   {c:'b',d:[3,1],m:[[17,20],[19,20]],t:'Можно и двумя разными: у чёрных одна пошла на 3, другая на 1. Встали вместе.'},
+   {c:'w',d:[2,2],m:[[13,11],[13,11],[6,4],[6,4]],t:'Одинаковые числа — это дубль. Он даёт четыре хода! Белые заняли сразу два новых пункта.'}]},
+  r1:{w:{24:2,13:5,8:3,6:5},b:{1:2,12:5,17:3,19:5},s:[
+   {c:'w',d:[5,3],bad:[24,19],t:'Белым хочется пойти с 24 на 5. Но на 19 стоят чёрные. Две и больше чужих шашек — стена.'},
+   {c:'w',d:[5,3],m:[[8,3],[6,3]],t:'Ходим иначе: 8 → 3 и 6 → 3. Две белые вместе, теперь это стена для чёрных.'}]},
+  r2:{w:{24:2,13:5,8:3,6:5},b:{5:1,1:1,12:5,17:3,19:5},s:[
+   {t:'На пункте 5 чёрная шашка стоит одна. Одиночку можно побить.',hl:[5]},
+   {c:'w',d:[3,1],m:[[8,5],[6,5]],t:'Белые встали на её место. Побитая шашка уходит на бар, перегородку посередине. Вторая белая прикрыла первую.'},
+   {c:'b',d:[6,4],bad:['B',6],t:'Пока шашка на баре, другими ходить нельзя. Чёрные входят в дом белых: 6 — на пункт 6, 4 — на пункт 4. На 6 стена.'},
+   {c:'b',d:[6,4],m:[['B',4],[12,18]],t:'Вошли на 4. Теперь второе число можно сыграть любой шашкой. Побитая начинает путь заново!'}]},
+  r3:{w:{8:2,7:2,6:3,5:2,4:2,3:2,24:2},b:{2:2,12:4,17:3,19:4,20:2},s:[
+   {t:'Шесть стен подряд — «забор». Кубик даёт максимум 6, поэтому перепрыгнуть его нельзя.',hl:[3,4,5,6,7,8]},
+   {c:'b',d:[6,5],bad:[2,8],t:'Две чёрные на пункте 2 заперты полностью.',hl:[2]},
+   {c:'b',d:[6,5],m:[[12,18],[12,17]],t:'Чёрным приходится ходить остальными, пока те не кончатся.'}]},
+  off:{w:HOME6,b:{19:4,20:3,21:3,22:2,23:2,24:1},s:offSteps([[20,'O'],[23,'O']],[[21,'O'],[24,'O']])},
+  start:{w:{24:2,13:5,8:3,6:5},b:{1:2,12:5,17:3,19:5},s:[
+   {c:'w',d:[3,1],t:'Ваш ход: 3 и 1. Остановитесь и задайте себе три вопроса.'},
+   {c:'w',d:[3,1],bad:[13,9],t:'Слабо: пойти одной шашкой с 13 на 9. Она останется одна, и её могут побить.'},
+   {c:'w',d:[3,1],m:[[8,5],[6,5]],t:'Отлично: 8 → 5 и 6 → 5. Две шашки вместе, одиночек нет.'},
+   {t:'Теперь у вас 8, 6 и 5. Чёрным с пункта 1 уже труднее убежать, а побитым труднее войти.',hl:[8,6,5]}]},
+  middle:{w:{20:2,13:4,8:3,6:4,5:2},b:{9:1,1:1,12:4,17:4,19:5},s:[
+   {c:'w',d:[4,1],t:'Чёрная шашка на 9 стоит одна. У вас 4 и 1.',hl:[9]},
+   {c:'w',d:[4,1],m:[[13,9],[9,8]],t:'Бьём с 13 на 9 и той же шашкой уходим на 8, к своим. Побили и спрятались!'},
+   {c:'b',d:[6,5],bad:['B',5],t:'Чёрным надо войти с бара, но пункты 6 и 5 закрыты. Ход пропал, а вы бросаете снова.'},
+   {t:'Чем больше стен у вас дома, тем больнее каждый удар. Сначала стены, потом драка.',hl:[5,6,8]}]},
+  finish:{w:{9:1,6:4,5:4,4:3,3:2,2:1},b:{19:3,20:3,21:3,22:2,23:2,16:1,17:1},s:[
+   {c:'w',d:[3,2],t:'Одна белая ещё не дома. Выпало 3 и 2. Как не потерять ни очка?',hl:[9]},
+   {c:'w',d:[3,2],bad:[9,4],t:'Плохо: пройти ею оба хода, с 9 на 4. Шашка дома, но ничего не снято.'},
+   {c:'w',d:[3,2],m:[[9,6],[2,'O']],t:'Хорошо: тройкой заводим её на 6. Теперь все дома, и двойка сразу снимает шашку!'},
+   {c:'b',d:[5,4],m:[[16,21],[17,21]],t:'Чёрные только закончили заводить шашки.'},
+   {c:'w',d:[6,4],m:[[6,'O'],[4,'O']],t:'А вы уже снимаете по две за бросок.'}]},
+  open:{w:{24:2,13:5,8:3,6:5},b:{1:2,12:5,17:3,19:5},s:[{t:'Нажмите на свой бросок, и доска покажет ход. Считаем, что вы белые и ходите первыми.'}]}},
+ open:{'2-1':[[24,23],[13,11]],'3-1':[[8,5],[6,5]],'3-2':[[24,21],[13,11]],'4-1':[[24,23],[13,9]],'4-2':[[8,4],[6,4]],'4-3':[[24,20],[13,10]],'5-1':[[24,23],[13,8]],'5-2':[[24,22],[13,8]],'5-3':[[8,3],[6,3]],'5-4':[[24,20],[13,8]],'6-1':[[13,7],[8,7]],'6-2':[[24,18],[13,11]],'6-3':[[24,18],[13,10]],'6-4':[[24,18],[18,14]],'6-5':[[24,18],[18,13]]},
+ move:['Кубики складывать не обязательно: каждый — отдельный ход.','Шашки ходят только вперёд, к своему дому.','Если можно сыграть оба числа, играем оба. Если только одно из двух — берём большее.','Ходить некуда — ход пропускается.'],
+ rules:[['r1','Двое — это стена','Одна ваша шашка в опасности. Две вместе не только в безопасности, но и мешают сопернику.'],['r2','Одиночку бьют','Побитая шашка теряет весь пройденный путь. Чем дальше она ушла, тем обиднее.'],['r3','Забор из шести','Самое сильное оружие. Даже 4–5 стен подряд уже сильно мешают.']],
+ st:{
+  start:{h:'Начало: строим стены',here:'Вы здесь первые 3–5 ходов, пока почти все шашки на старте.',goal:'Цель: <b>занять парами пункты 5, 4 и 7.</b> Они запирают две задние чёрные шашки.',q:[['Могу поставить две шашки вместе?','Ставлю. Лучшие места — 5, 4 и 7.'],['Могу побить одиночку?','Чаще всего бью: соперник теряет путь и часть хода.'],['Кого я оставляю одного?','Если одиночка неизбежна, ставлю её дальше 6 пунктов от чужих.'],['Мои две шашки на 24 не застрянут?','Пока чёрные не построили стены, вывожу их вперёд.']],err:'складывать всех на безопасные стопки 6 и 8. Нужны новые стены.'},
+  middle:{h:'Середина: бьём и прячемся',here:'Вы здесь, пока шашки ещё идут навстречу и могут побить друг друга.',goal:'Сначала решите, кто впереди. <b>Впереди я — ухожу от драки. Позади — держу стены и жду удара.</b>',q:[['Есть моя шашка на баре?','Сначала ввожу её. Без этого остальные стоят.'],['Могу побить и не остаться один?','Бью смело. Если останусь один у себя дома, думаю: ответный удар очень дорогой.'],['Могу продолжить свой забор?','Новая стена рядом со старыми сильнее стены вдалеке.'],['Кто впереди?','Быстрая оценка: у кого больше шашек дома и меньше далеко позади, тот и впереди.']],err:'бить всё подряд и оставлять своих одиночек по всей доске.'},
+  finish:{h:'Финиш: гонка домой',here:'Вы здесь, когда армии разошлись и бить больше некого.',goal:'Цель: <b>не потерять ни одного очка на кубиках.</b>',q:[['Точно ли бить некого?','Если чужая шашка на баре или у вас в доме, снимаю аккуратно и не оставляю одиночек.'],['Все ли мои шашки дома?','Нет — завожу отстающих. Хватит и пункта 6, вглубь не спешу.'],['Могу одним кубиком завести, а другим уже снять?','Это лучший ход финиша.'],['Все дома: могу снять две?','Снимаю две. Не могу — двигаю шашку на пустой пункт.']],err:'двигать шашки внутри дома, пока остальные ещё в пути.'}},
+ quiz:[
+  {w:{24:2,13:5,8:3,6:5},b:{1:2,12:5,17:3,19:5},d:[4,2],o:[
+   {n:'13 → 9 и 13 → 11',m:[[13,9],[13,11]],t:'Две одиночки сразу. Чёрные с пункта 1 могут побить любую из них.'},
+   {n:'8 → 4 и 6 → 4',m:[[8,4],[6,4]],ok:1,t:'Верно! Новая стена на 4. Одиночек нет, задним чёрным стало теснее.'},
+   {n:'24 → 20 → 18',m:[[24,20],[20,18]],t:'Одна шашка осталась на 24, другая на 18 под ударом. А готовая стена упущена.'}]},
+  {w:{B:1,24:1,13:5,8:3,6:5},b:{19:4,20:2,17:3,12:4,1:2},d:[5,3],o:[
+   {n:'13 → 8 и 8 → 5',bad:[13,8],m:[],t:'Так нельзя: ваша шашка на баре. Сначала ввести её, потом всё остальное.'},
+   {n:'Войти на 5, потом ход на 3',bad:['B',20],m:[],t:'Пятёрка ведёт на пункт 20, там две чёрные. Закрыто. Белые считают вход от 24: 1 — это 24, 2 — 23, 3 — 22.'},
+   {n:'Войти на 3, потом 13 → 8',m:[['B',22],[13,8]],ok:1,t:'Верно! Тройка ведёт на свободный пункт 22. Пятёркой приходим к своим на 8.'}]},
+  {w:{6:2,4:2,2:2,1:4},wo:5,b:{19:2,21:3,22:3,23:2,24:1},bo:4,d:[6,5],o:[
+   {n:'Снять с 6 и снять с 4',m:[[6,'O']],bad:[4,'O'],t:'Так нельзя. На пункте 6 ещё есть шашка, значит пятёрку надо сходить ею. С меньшего пункта снимают, только когда на больших пусто.'},
+   {n:'Снять с 6 и пойти 6 → 1',m:[[6,'O'],[6,1]],ok:1,t:'Верно! Шестёрка снимает. На пятом пусто, но на шестом есть шашка, поэтому она идёт на 5 вперёд.'}]}],
+ faq:[['Можно пропустить ход, если он невыгоден?','Нет. Если ход есть, он обязателен.'],['Кубик встал криво или вылетел с доски?','Перебрасываем оба кубика.'],['Не могу войти с бара','Ход пропадает, ходит соперник. Если на баре две шашки, ввести нужно обе.'],['Меня побили, когда я уже снимал шашки','Снятые остаются снятыми. Побитая проходит весь круг, и только потом снимаем дальше.'],['На нужном пункте пусто, а я снимаю шашки','Есть шашки на пунктах больше — ходим ими. Нет — снимаем с самого дальнего занятого.'],['Сколько очков за победу?','Обычная — 1. Марс, если соперник не снял ни одной, — 2. Кокс, если при этом его шашка на баре или у вас в доме, — 3.']],
+ memo:[['Бар?','Если меня побили, сначала вхожу.'],['Удар?','Могу ли я побить одиночку?'],['Стена?','Могу ли поставить две шашки вместе?'],['Опасность?','Кого я оставил одного и кто его достанет?'],['Кто впереди?','Впереди — бегу. Позади — мешаю.']]
+}};
+/*END*/
+{
+const $=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)];
+const H=460,L=14,CW=44,FR=26,PH=172;
+const col=p=>p<=12?12-p:p-13,X=p=>L+col(p)*CW+22+(col(p)>5?28:0),up=p=>p>12;
+let uid=0;
+function field(){
+ let s=`<rect width="636" height="${H}" fill="var(--frame)"/><rect x="${L}" y="${FR}" width="264" height="${H-2*FR}" rx="8" fill="var(--field)"/><rect x="${L+292}" y="${FR}" width="264" height="${H-2*FR}" rx="8" fill="var(--field)"/><rect x="582" y="${FR}" width="42" height="190" rx="10" fill="var(--slot)"/><rect x="582" y="${H-FR-190}" width="42" height="190" rx="10" fill="var(--slot)"/>`;
+ for(let p=1;p<=24;p++){const x=X(p),a=up(p)?FR:H-FR,b=up(p)?FR+PH:H-FR-PH;
+  s+=`<path d="M${x-18} ${a}H${x+18}L${x} ${b}Z" stroke-width="4" stroke-linejoin="round" stroke="var(--p${p%2+1})" fill="var(--p${p%2+1})"/><text x="${x}" y="${up(p)?19:H-7}" text-anchor="middle" font-size="17" font-weight="600" fill="var(--num)" font-family="Onest,sans-serif">${p}</text>`}
+ return s}
+const pips={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+const die=(n,x,c)=>`<g transform="translate(${x} 209)"><rect width="42" height="42" rx="9" fill="${c=='w'?'#fff':'#2a322e'}" stroke="${c=='w'?'#cdbda3':'#2a322e'}" stroke-width="1.5"/>${pips[n].map(i=>`<circle cx="${10+i%3*11}" cy="${10+(i/3|0)*11}" r="4" fill="${c=='w'?'#2a322e':'#fff'}"/>`).join('')}</g>`;
+class Board{
+ constructor(el,mode,sc){this.el=el;this.mode=mode;this.id=++uid;this.run=0;
+  el.innerHTML=`<svg viewBox="0 0 636 ${H}" role="img" aria-label="Доска для нард"><defs>${[['a','var(--arr)'],['r','var(--no)']].map(([k,c])=>`<marker id="${k}${this.id}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="${c}"/></marker>`).join('')}</defs>${field()}<g class="pt"></g><g class="cs"></g><g class="ar"></g><g class="nm" pointer-events="none"></g><g class="dc"></g></svg>`;
+  this.set(sc)}
+ set(sc){this.ck=[];for(const c of'wb'){for(const p in sc[c])for(let i=0;i<sc[c][p];i++)this.ck.push({c,l:p=='B'?'B':+p,o:this.ck.length});for(let i=0;i<(sc[c+'o']||0);i++)this.ck.push({c,l:'O',o:this.ck.length})}
+  this.n=100;$('.cs',this.el).innerHTML=this.ck.map(k=>`<g class="ck"><circle r="19.5" fill="${k.c=='w'?'#fff':'#2a322e'}" stroke="${k.c=='w'?'#c3b08f':'#1c2420'}" stroke-width="1.5"/><circle r="12" fill="${k.c=='w'?'#f4efe6':'#3b4640'}"/></g>`).join('');this.draw()}
+ at(c,l,i=0,n=1){if(l=='B')return[L+278,c=='w'?H-150-i*30:150+i*30];if(l=='O')return[603,c=='w'?H-48-i*10:48+i*10];
+  const st=Math.min(36,(PH-20)/Math.max(1,n-1)),y=FR+20+i*st;return[X(l),up(l)?y:H-y]}
+ draw(){const g={},els=$$('.ck',this.el);this.ck.forEach((k,i)=>(g[k.c+k.l]??=[]).push(i));let nm='';
+  for(const key in g){const a=g[key].sort((x,y)=>this.ck[x].o-this.ck[y].o),c=key[0],l=this.ck[a[0]].l;
+   a.forEach((i,j)=>{const[x,y]=this.at(c,l,j,a.length);els[i].setAttribute('style',`transform:translate(${x}px,${y}px)`);});
+   if(a.length>5||l=='O'){const[x,y]=this.at(c,l,a.length-1,a.length);nm+=`<text x="${x}" y="${y+7}" text-anchor="middle" font-size="21" font-weight="700" font-family="Onest,sans-serif" fill="${c=='w'?'#2a332e':'#fff'}">${a.length}</text>`}}
+  const cs=$('.cs',this.el);if(this.top){cs.append(this.top)}
+  $('.nm',this.el).innerHTML=nm}
+ mv(c,[f,t]){const own=this.ck.map((k,i)=>[k,i]).filter(([k])=>k.c==c&&k.l===f).sort((a,b)=>b[0].o-a[0].o)[0];if(!own)return;
+  if(this.mode=='short'&&t!='O'){const e=this.ck.filter(k=>k.c!=c&&k.l===t);if(e.length==1){e[0].l='B';e[0].o=this.n++}}
+  own[0].l=t;own[0].o=this.n++;this.draw()}
+ mid(c,l){const[x,y]=this.at(c,l);return typeof l=='number'?[x,up(l)?FR+120:H-FR-120]:[x,y]}
+ arrow(c,[f,t],bad){const[a,b]=this.mid(c,f),[x,y]=this.mid(c,t),same=Math.abs(b-y)<60,qx=(a+x)/2,qy=same?(b<230?b+75:b-75):(b+y)/2;
+  const d=`M${a} ${b}Q${qx} ${qy} ${x} ${y}`,mx=(a+2*qx+x)/4,my=(b+2*qy+y)/4;
+  return`<path d="${d}" fill="none" stroke="var(--halo)" stroke-width="11" stroke-linecap="round" opacity=".75"/><path d="${d}" fill="none" stroke="${bad?'var(--no)':'var(--arr)'}" stroke-width="6" stroke-linecap="round" ${bad?'stroke-dasharray="3 11"':''} marker-end="url(#${bad?'r':'a'}${this.id})"/>${bad?`<g transform="translate(${mx} ${my})"><circle r="15" fill="#c4424f" stroke="#fff" stroke-width="2"/><path d="M-6 -6L6 6M6 -6L-6 6" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>`:''}`}
+ deco(s){let p='';for(const h of s.hl||[]){const x=X(h);p+=`<path d="M${x-20} ${up(h)?FR:H-FR}h40L${x} ${up(h)?FR+PH:H-FR-PH}Z" fill="var(--hot)" stroke="var(--hot)" stroke-width="3" stroke-linejoin="round"/>`}$('.pt',this.el).innerHTML=p;
+  let a='';if(s.path){const lo=this.mode=='long',c=s.path;const d=c=='w'?'M556 214H60Q34 214 34 230T60 247H548':lo?'M34 247H530Q556 247 556 230T530 214H42':'M556 247H60Q34 247 34 230T60 214H548';
+   a=`<path d="${d}" fill="none" stroke="var(--halo)" stroke-width="13" stroke-linecap="round"/><path d="${d}" fill="none" stroke="var(--arr)" stroke-width="6" marker-end="url(#a${this.id})"/>`}
+  if(s.bad)a+=this.arrow(s.c||'w',s.bad,1);$('.ar',this.el).innerHTML=a;
+  $('.dc',this.el).innerHTML=s.d?s.d.map((n,i)=>die(n,(s.c=='b'?96:388)+i*52,s.c||'w')).join(''):''}
+ async play(s,fast){const r=++this.run;this.deco(s);const ms=s.m||[];
+  for(const m of ms){if(!fast){await new Promise(f=>setTimeout(f,350));if(r!=this.run)return}
+   $('.ar',this.el).insertAdjacentHTML('beforeend',this.arrow(s.c||'w',m));this.mv(s.c||'w',m);
+   if(!fast){await new Promise(f=>setTimeout(f,450));if(r!=this.run)return}}}
+}
+function scene(el,mode,sc){
+ el.innerHTML='<div class="bd"></div><div class="cap" aria-live="polite"></div><div class="ctl"><button class="prev">Назад</button><button class="next"></button><span></span></div>';
+ const b=new Board($('.bd',el),mode,sc),N=sc.s.length;let i=0;
+ const go=(k,anim)=>{b.run++;b.set(sc);for(let j=0;j<k;j++)for(const m of sc.s[j].m||[])b.mv(sc.s[j].c||'w',m);
+  i=k;b.play(sc.s[k],!anim);$('.cap',el).textContent=sc.s[k].t;$('.prev',el).disabled=!k;$('.next',el).textContent=k==N-1?'Сначала':'Дальше';$('.ctl span',el).textContent=`Шаг ${k+1} из ${N}`};
+ $('.prev',el).onclick=()=>go(i-1,1);$('.next',el).onclick=()=>go(i==N-1?0:i+1,1);go(0,0);
+ return b}
+function render(mode){
+ const g=G[mode],sc=k=>`<div class="scene" data-s="${k}"></div>`,li=a=>a.map(x=>`<li>${x}</li>`).join('');
+ $$('.pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==mode));
+ const nm={start:'Начало',middle:'Середина',finish:'Финиш'};
+ $('#stages').innerHTML=g.stages.map(([k,t])=>`<a href="#${k}"><b>${nm[k]}</b><span>${t}</span></a>`).join('');
+ const stage=k=>{const s=g.st[k];return`<section class="band" id="${k}"><div class="two"><div class="txt"><h2>${s.h}</h2><p class="here">${s.here}</p><p class="goal">${s.goal}</p><ol class="q">${s.q.map(([q,a])=>`<li><div><b>${q}</b>${a}</div></li>`).join('')}</ol><p class="err"><b>Частая ошибка:</b> ${s.err}</p></div>${sc(k)}</div>${k=='start'&&g.open?openHtml():''}${k=='middle'&&g.open?riskHtml():''}</section>`};
+ const openHtml=()=>`<div class="wide"><h3>Шпаргалка: хороший первый ход на любой бросок</h3><div class="rolls">${Object.keys(g.open).map(r=>`<button data-r="${r}" aria-pressed="false">${r}</button>`).join('')}</div><div class="two"><div class="scene"><div id="openb"></div></div><p class="goal" id="opent" aria-live="polite">${g.scenes.open.s[0].t}</p></div></div>`;
+ const riskHtml=()=>`<div class="wide"><h3>Насколько опасно оставить шашку одну?</h3><p>Считаем пункты до чужой шашки, которая может её достать. До 6 — опасно, от 7 — гораздо спокойнее.</p><div class="risk">${[11,12,14,15,15,17,6,6,5,3,2,3].map((n,i)=>`<div class="${i<6?'hot':''}"><span>${i+1} ${i==0?'пункт':i<4?'пункта':'пунктов'}</span><i style="width:${n/17*100}%"></i><b>${Math.round(n/36*100)}%</b></div>`).join('')}</div><p class="here">Шанс, что побьют следующим броском, если по пути нет ваших стен и рядом одна чужая шашка.</p></div>`;
+ $('#app').innerHTML=`<section class="band two" id="move">${sc('move')}<div class="txt"><h2>Как ходить</h2><ul class="rules">${li(g.move)}</ul></div></section>
+ <section class="band" id="rules"><h2>Три главных правила</h2>${g.rules.map(([k,h,t])=>`<div class="two" style="margin-top:28px">${sc(k)}<div class="txt"><h3>${h}</h3><p>${t}</p></div></div>`).join('')}</section>
+ <section class="band two" id="off">${sc('off')}<div class="txt"><h2>Как снимать шашки</h2><ul class="rules">${li(['Снимать можно, только когда все 15 шашек дома.','Число на кубике — это пункт, с которого снимаем.','На этом пункте пусто? Ходим шашкой с большего пункта. Если и там пусто, снимаем с самого дальнего занятого.','Снял все 15 первым — победил.'])}</ul></div></section>
+ ${stage('start')}${stage('middle')}${stage('finish')}
+ <section class="band" id="quiz"><h2>Проверьте себя: какой ход лучше?</h2><div class="quiz">${g.quiz.map((q,i)=>`<div class="two"><div class="scene"><div class="qb" data-i="${i}"></div></div><div class="txt"><h3>Вы белые, выпало ${q.d.join(' и ')}</h3><div class="opt">${q.o.map((o,j)=>`<button data-j="${j}">${o.n}</button>`).join('')}</div><p class="why" aria-live="polite">Сначала решите сами, потом нажмите.</p></div></div>`).join('')}</div></section>
+ <section class="band" id="faq"><h2>Если заспорили за доской</h2><div class="faq">${g.faq.map(([q,a])=>`<div><h3>${q}</h3><p>${a}</p></div>`).join('')}</div></section>
+ <section class="band" id="memo"><h2>Памятка: пять вопросов перед каждым ходом</h2><ol>${g.memo.map(([q,a])=>`<li><b>${q}</b>${a}</li>`).join('')}</ol></section>`;
+ $$('.scene[data-s]').forEach(e=>scene(e,mode,g.scenes[e.dataset.s]));
+ if(g.open){const b=new Board($('#openb'),mode,g.scenes.open);$$('.rolls button').forEach(x=>x.onclick=()=>{$$('.rolls button').forEach(y=>y.setAttribute('aria-pressed',y==x));const r=x.dataset.r,m=g.open[r];b.run++;b.set(g.scenes.open);b.play({c:'w',d:r.split('-').map(Number),m});
+  $('#opent').textContent=`${r}: ${m[0][1]==m[1][0]?`одной шашкой ${m[0][0]} → ${m[1][1]}`:m.map(a=>a.join(' → ')).join(' и ')}. `+({'3-1':'Лучший бросок: стена на 5.','4-2':'Стена на 4.','6-1':'Стена на 7, три стены подряд.','5-3':'Стена на 3.','6-5':'Задняя шашка сбежала к своим.','6-4':'Задняя шашка убегает.'}[r]||'Выводим заднюю шашку и подтягиваем строителя для будущей стены.')})}
+ $$('.qb').forEach(e=>{const q=g.quiz[e.dataset.i],b=new Board(e,mode,q),box=e.parentNode.nextElementSibling;b.deco({c:'w',d:q.d});
+  $$('.opt button',box).forEach(x=>x.onclick=()=>{const o=q.o[x.dataset.j];$$('.opt button',box).forEach(y=>y.className='');x.className=o.ok?'ok':'no';b.run++;b.set(q);b.play({c:'w',d:q.d,m:o.m,bad:o.bad});$('.why',box).textContent=o.t})});
+}
+let mode='long';try{if(localStorage.nardy=='short')mode='short'}catch{}
+$$('.pick button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;try{localStorage.nardy=mode}catch{}render(mode)});
+render(mode);
+const links=$$('nav a');let cur;
+const spy=()=>{let a;for(const l of links){const e=document.getElementById(l.hash.slice(1));if(e&&e.getBoundingClientRect().top<innerHeight*.35)a=l}
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)a=links.at(-1);
+ if(a==cur)return;cur=a;links.forEach(l=>l.classList.toggle('on',l==a));const n=$('nav');n.scrollTo({left:a?a.offsetLeft-n.clientWidth/2+a.offsetWidth/2:0})};
+addEventListener('scroll',spy,{passive:true});spy();
+if(location.hash.length>1){const e=document.getElementById(location.hash.slice(1));e&&e.scrollIntoView()}
+}
+</script></body></html>
