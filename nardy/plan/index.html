@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>План на партию в нарды</title>
+<meta name="claude:search" content="Один понятный план игры в длинные нарды для новичков: где ставить забор, стоит ли сразу бежать к голове соперника и в каком порядке вести шашки домой. Анимированная доска показывает партию по плану ход за ходом, есть карта доски, приоритеты на каждый этап и результаты симуляции. Спокойные шалфейные и песочные тона.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Один план для длинных нард: куда ставить забор, когда бежать к сопернику и как вести шашки домой."><meta name="theme-color" content="#f3f5f2" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#131715" media="(prefers-color-scheme: dark)">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f2,#131715);--card:light-dark(#fff,#1d2320);--fill:light-dark(#e6ebe6,#29312d);--ink:light-dark(#1f2a25,#e9efeb);--soft:light-dark(#5d6b64,#a3b1a9);--acc:light-dark(#2f6b57,#8fcbb3);--btn:light-dark(#2f6b57,#a5d9c4);--onbtn:light-dark(#fff,#12211a);--warn:light-dark(#fbeae3,#3a2821);--warnink:light-dark(#8c3f22,#f3b79f);--line:light-dark(#dfe5e0,#303934);
+--frame:light-dark(#d8c6aa,#4b4336);--field:light-dark(#f1e7d6,#8b7f6b);--num:light-dark(#6d5a3d,#e0d3bd);--p1:light-dark(#a9c3b5,#587c6d);--p2:light-dark(#dcbc9c,#ad8c6b);--slot:light-dark(#c8b393,#38322a);--hot:light-dark(#f2a27f,#d98662);--arr:light-dark(#dd6b42,#ffab87);--no:light-dark(#c4424f,#ff8f98);--halo:light-dark(#fff,#221e18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:84px;scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Onest,-apple-system,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:600;line-height:1.12;letter-spacing:-.022em;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,52px)}h2{font-size:clamp(28px,3.4vw,38px)}h3{font-size:21px;letter-spacing:-.012em}b{font-weight:600}
+p{margin:0}button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border:0;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.band{padding:clamp(32px,4.5vw,60px) max(16px,calc((100vw - 1120px)/2))}
+.two{display:grid;gap:22px 48px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.two{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:start}}
+.txt{display:grid;gap:16px;align-content:start}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+#top{padding-bottom:28px}
+.lead{color:var(--soft);font-size:18px}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:var(--fill);padding:4px;border-radius:16px}
+.pick button{background:none;border-radius:12px;padding:9px 12px;line-height:1.3;color:var(--soft);transition:background .2s}
+.pick b{display:block;font-size:17px;color:var(--ink)}.pick span{font-size:14px}
+.pick [aria-pressed=true]{background:light-dark(#fff,#46534c);box-shadow:0 1px 4px #1f2a2522}
+.plan{display:block;background:var(--btn);color:var(--onbtn);text-decoration:none;border-radius:18px;padding:13px 18px;line-height:1.35}.plan b{display:block}.plan span{font-size:15px;opacity:.9}
+.stages{display:grid;background:var(--card);border-radius:18px;overflow:hidden}
+.stages a{color:var(--ink);text-decoration:none;display:grid;grid-template-columns:minmax(0,1fr) 10px;gap:2px 12px;padding:12px 18px;align-items:center;line-height:1.35}
+.stages a+a{border-top:1px solid var(--line)}.stages a span{color:var(--soft);font-size:15px;grid-column:1}
+.stages a::after{content:"";width:8px;height:8px;border:solid var(--soft);border-width:2px 2px 0 0;transform:rotate(45deg);grid-area:1/2/3/3}
+.stages a:hover{background:var(--fill)}
+@media(max-width:859px){#top{gap:18px}#top>.txt{display:contents}#top h1{order:0}#top .lead{order:1;margin-top:-8px}#top .pick{order:2}#top>.scene{order:3}#top .plan{order:4;margin-top:6px}#top .now{order:5;margin-top:6px}}
+nav{position:sticky;top:8px;z-index:5;width:fit-content;max-width:calc(100% - 16px);margin:0 auto;display:flex;gap:2px;overflow-x:auto;padding:4px;border-radius:99px;background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 2px 14px #1f2a251f;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;color:var(--soft);text-decoration:none;padding:10px 14px;font-size:15px;font-weight:500;border-radius:99px;min-height:44px}nav a:hover{color:var(--ink)}nav a.on{background:var(--btn);color:var(--onbtn)}
+.scene{display:grid;gap:0;background:var(--card);border-radius:24px;padding:10px;box-shadow:0 6px 28px #1f2a2512}
+svg{display:block;width:100%;height:auto;border-radius:16px}
+.ck{transition:transform .55s cubic-bezier(.3,.7,.2,1)}
+.cap{padding:14px 8px 10px;min-height:128px}
+@media(min-width:860px){.cap{min-height:102px}}
+.ctl{display:flex;gap:8px;align-items:center;padding:0 2px 2px}
+.ctl button,.rolls button{background:var(--fill);border-radius:14px;padding:8px 16px;font-weight:500}
+.ctl .next{background:var(--btn);color:var(--onbtn);font-weight:600;flex:1;max-width:240px}
+.ctl button:disabled{opacity:.4;cursor:default}.ctl span{margin-left:auto;font-size:14px;color:var(--soft);padding-right:6px;white-space:nowrap}
+ul.rules{margin:0;padding:0;list-style:none;display:grid;gap:14px}ul.rules li{padding-left:24px;position:relative}
+ul.rules li::before{content:"";position:absolute;left:0;top:8px;width:10px;height:10px;border-radius:50%;background:var(--hot)}
+.goal{font-size:20px;line-height:1.4}.goal b{color:var(--acc)}
+.here{color:var(--soft)}
+ol.q{margin:0;padding:4px 18px;list-style:none;counter-reset:q;background:var(--card);border-radius:20px}
+ol.q li{counter-increment:q;display:grid;grid-template-columns:40px minmax(0,1fr);padding:14px 0}ol.q li+li{border-top:1px solid var(--line)}
+ol.q li div{color:var(--soft)}
+ol.q li::before{content:counter(q);width:28px;height:28px;border-radius:50%;background:var(--fill);color:var(--acc);display:grid;place-items:center;font-weight:600;font-size:15px}
+ol.q b{display:block;color:var(--ink)}
+.err{background:var(--warn);color:var(--warnink);border-radius:18px;padding:14px 18px}
+.wide{display:grid;gap:18px;margin-top:44px}.wide>*{min-width:0}
+.rolls{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:8px}.rolls button{padding:8px 4px;background:var(--card)}.rolls [aria-pressed=true]{background:var(--btn);color:var(--onbtn)}
+.risk{display:grid;gap:6px;background:var(--card);border-radius:20px;padding:18px}.risk div{display:grid;grid-template-columns:86px minmax(0,1fr) 42px;gap:10px;align-items:center;font-size:15px}
+.risk i{height:14px;background:var(--p1);border-radius:99px;display:block}.risk .hot i{background:var(--hot)}
+.quiz{display:grid;gap:48px;margin-top:26px}
+.opt{display:grid;gap:8px}.opt button{text-align:left;background:var(--card);border-radius:16px;padding:12px 16px;font-weight:500;box-shadow:inset 0 0 0 1px var(--line)}
+.opt .ok{box-shadow:inset 0 0 0 2px var(--acc)}.opt .no{box-shadow:inset 0 0 0 2px var(--no)}
+.why{min-height:78px;color:var(--soft)}
+.faq{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));margin-top:24px}.faq div{background:var(--card);border-radius:20px;padding:18px}.faq h3{font-size:18px;line-height:1.25;margin-bottom:6px}.faq p{color:var(--soft)}
+#memo{padding-bottom:80px}#memo ol{margin:24px 0 0;padding:6px 22px;list-style:none;background:var(--btn);color:var(--onbtn);border-radius:24px}
+#memo li{padding:15px 0;display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:2px 16px;align-items:baseline}#memo li+li{border-top:1px solid color-mix(in srgb,var(--onbtn) 22%,transparent)}#memo li b{font-size:20px}
+@media(max-width:560px){#memo li{grid-template-columns:minmax(0,1fr)}}
+
+.steps{order:2}.back{order:-1;color:var(--acc);text-decoration:none;font-weight:500;font-size:16px;justify-self:start;padding:8px 0}
+.steps{margin:0;padding:0;list-style:none;display:grid;gap:0;background:var(--card);border-radius:20px;overflow:hidden}
+.steps li{padding:14px 18px;color:var(--soft)}.steps li+li{border-top:1px solid var(--line)}.steps b{display:block;color:var(--ink)}
+.zones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.zones button{background:var(--card);border-radius:16px;padding:11px 14px;text-align:left;line-height:1.3;box-shadow:inset 0 0 0 1px var(--line)}.zones span{display:block;font-size:15px;color:var(--soft)}
+.zones [aria-pressed=true]{background:var(--btn);color:var(--onbtn)}.zones [aria-pressed=true] span{color:inherit}
+.zv{min-height:190px;display:grid;gap:6px;align-content:start}.zv b{font-size:21px;color:var(--acc)}
+.qa{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));margin-top:24px}.qa div{background:var(--card);border-radius:20px;padding:20px;display:grid;gap:8px;align-content:start}.qa p{color:var(--soft)}.qa strong{color:var(--acc);font-size:20px;font-weight:600;line-height:1.25}.qa h3{font-size:16px;font-weight:500;letter-spacing:0;line-height:1.35}
+.ph{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr));margin-top:24px}.ph>div{display:grid;gap:12px;align-content:start}.ph .here{font-size:16px}
+.sim{display:grid;gap:12px;background:var(--card);border-radius:20px;padding:20px;margin-top:20px}.sim div{display:grid;gap:3px}.sim span{display:flex;justify-content:space-between;gap:12px;font-size:16px}.sim span b{white-space:nowrap}.sim i{height:12px;border-radius:99px;background:var(--p1);display:block}.sim .bad i{background:var(--hot)}
+.note{color:var(--soft);font-size:15px;margin-top:16px;max-width:75ch}.note a{color:var(--acc)}
+</style></head><body>
+<section class="band two" id="top"><div class="txt">
+ <a class="back" href="../">← К правилам</a>
+ <h1>План «Два фронта»</h1>
+ <p class="lead">Один план для длинных нард. Держите его в голове всю партию, и считать идеальные ходы не придётся.</p>
+ <ol class="steps"><li><b>Один кубик — голове, второй — бегуну</b>Голова тает, а бегун спешит к голове соперника.</li><li><b>Строим забор у его головы</b>Пункты 11–6, подряд. Четыре уже душат.</li><li><b>Ходим запасными, забор катим домой</b>Он сам станет вашим домом.</li></ol>
+</div><div class="scene" data-s="game"></div></section>
+<nav aria-label="Разделы"><a href="#answers">Ответы</a><a href="#where">Где забор</a><a href="#turn">Каждый ход</a><a href="#home">Домой</a><a href="#save">Защита</a><a href="#proof">Проверка</a></nav>
+<section class="band" id="answers"><h2>Ответы на ваши вопросы</h2><div class="qa">
+ <div><h3>Бежать ли сразу к сопернику?</h3><strong>Да, но не одному</strong><p>Идея рабочая, но сам забег победы не даёт: одиночка никого не держит. Окупается он, когда рядом вырос забор. Пока он бежит, готовьте вторую и третью шашку, чтобы встать рядом.</p></div>
+ <div><h3>Где строить забор?</h3><strong>У его головы, потом сдвигать в свой дом</strong><p>Забор держит только тех, кто ещё не прошёл. У головы соперника это почти вся его армия.</p></div>
+ <div><h3>Подтягивать задних или держать забор?</h3><strong>Задние ходят, забор стоит</strong><p>Задние шашки и есть ваш запас ходов. Держать забор до упора тоже не нужно: когда за ним осталось 1–2 чужие шашки, он своё отработал.</p></div>
+</div></section>
+<section class="band two" id="where"><div class="scene"><div id="zb"></div></div><div class="txt"><h2>Где ставить забор</h2><p class="here">Нажмите на секцию. Номера считаем каждый от себя: ваша голова всегда 24.</p><div class="zones" id="zs"></div><div class="zv" id="zv" aria-live="polite"></div></div></section>
+<section class="band" id="turn"><h2>О чём думать каждый ход</h2><p class="here" style="margin-top:10px">Найдите свой этап и идите по списку сверху вниз. Делайте так для каждого кубика.</p><div class="ph">
+ <div><h3>1. Разворачиваемся</h3><p class="here">На голове больше 8 шашек</p><ol class="q"><li><div><b>Мою голову запирают?</b>Занимаю пункт сам, пока у соперника их там не три подряд.</div></li><li><div><b>Могу снять с головы?</b>Один кубик трачу на это.</div></li><li><div><b>Куда второй кубик?</b>Бегуном к чужой голове или подмогой на 17–13.</div></li></ol></div>
+ <div><h3>2. Душим</h3><p class="here">У чужой головы стоят 2–3 ваши</p><ol class="q"><li><div><b>Могу добавить пункт подряд?</b>Добавляю. Ради этого можно пропустить голову.</div></li><li><div><b>Могу снять с головы?</b>Снимаю.</div></li><li><div><b>Есть ход запасной?</b>Хожу ею. Забор не трогаю.</div></li></ol></div>
+ <div><h3>3. Едем домой</h3><p class="here">Голова пуста</p><ol class="q"><li><div><b>За забором ещё 3 и больше чужих?</b>Забор стоит, ходят задние.</div></li><li><div><b>Выпала 6?</b>Перекидываю заднюю шашку забора вперёд.</div></li><li><div><b>За забором почти никого?</b>Бегу домой, начиная с самых дальних.</div></li></ol></div>
+</div></section>
+<section class="band two" id="home"><div class="scene" data-s="roll"></div><div class="txt"><h2>Как вести шашки домой</h2><ul class="rules"><li>Сначала тратим запасные ходы: те, кто сзади забора.</li><li>Потом катим сам забор: его задняя шашка прыгает вперёд.</li><li>Нет ни того, ни другого? Открываем край забора, а не середину. Пять подряд лучше, чем три и две.</li><li>Одну шашку далеко сзади не бросаем: в конце её придётся ждать.</li><li>Забор из шести разрешён, только если хотя бы одна чужая шашка уже прошла вперёд.</li></ul></div></section>
+<section class="band two" id="save"><div class="scene" data-s="save"></div><div class="txt"><h2>Если соперник делает то же самое</h2><p>План зеркальный, соперник тоже может прийти к вашей голове. Следите за пунктами 20, 19 и 18: через них уходят ваши 4, 5 и 6.</p><p class="err"><b>Когда менять план:</b> у его головы уже заняты 8, 7 и 6, встать некуда. Тогда не лезем туда, а быстрее разбираем голову и строим забор в своём доме, на 6–1. Ему всё равно идти через него.</p></div></section>
+<section class="band" id="proof"><h2>Что показала симуляция</h2><p class="here" style="margin-top:10px;max-width:70ch">Две простые программы играли сами с собой, по 8000 партий на каждый стиль. Один игрок получал особую привычку, другой нет. 50% значит «привычка не мешает и не помогает».</p>
+ <h3 style="margin-top:28px">Два бегуна к чужой голове в начале</h3><div class="sim" id="s1"></div>
+ <h3 style="margin-top:28px">Как идти домой, когда голова пуста</h3><div class="sim" id="s2"></div>
+ <p class="note">Программы играют просто, до мастеров им далеко, поэтому смотрите на большие разницы, а не на 1–2%. Выбор секции для забора сам по себе почти не менял процент побед. Место у чужой головы мы советуем по книгам, а не по симуляции. Источники: <a href="https://mastersofbackgammon.net/books/Ahundov_Dlinie_nardi_Kak_pravilno_igrat.pdf">Н. Ахундов, «Длинные нарды. Как правильно играть»</a>, <a href="http://www.gambiter.ru/nardy/item/31-strategia-dlinnye-nardy.html">Gambiter, стратегия длинных нард</a>.</p></section>
+<script>
+/*DATA*/
+const S={
+game:{w:{24:15},b:{12:15},s:[
+ {t:'Партия по плану. Вы внизу, светлые. Сначала одна шашка побежит к голове соперника, на пункты 11–6.',hl:[11,10,9,8,7,6]},
+ {c:'w',d:[5,4],m:[[24,19],[19,15]],t:'5 и 4: первый ход, с головы можно снять только одну. Она и будет бегуном. С 15 до головы соперника уже рукой подать.'},
+ {c:'b',d:[6,5],m:[[12,6],[6,1]],t:'Соперник тоже побежал.'},
+ {c:'w',d:[6,3],m:[[15,9],[24,21]],t:'Один кубик — бегуну: 15 → 9. Второй — голове: 24 → 21. Это и есть «два фронта».'},
+ {c:'b',d:[4,3],m:[[12,8],[8,5]],t:'Соперник снял с головы и ушёл вперёд.'},
+ {c:'w',d:[6,2],m:[[21,15],[24,22]],t:'Бегуну нужна подмога. Вторая шашка встаёт на 15: оттуда до пунктов у чужой головы один кубик.'},
+ {c:'b',d:[6,4],m:[[5,23],[1,21]],t:'Соперник прошёл мимо вас. Эти шашки забор уже не остановит, и не надо.'},
+ {c:'w',d:[5,2],m:[[15,10],[24,22]],t:'Пятёркой ставим вторую рядом: 10 и 9. Двойкой снимаем с головы.'},
+ {c:'b',d:[3,1],m:[[21,18],[12,11]],t:'Соперник ходит чем может.'},
+ {c:'w',d:[6,4],m:[[22,16],[24,20]],t:'Третья шашка подходит на 16, голова снова меньше.'},
+ {c:'b',d:[2,1],bad:[12,10],m:[[23,21],[18,17]],t:'Двойкой с головы сопернику уже нельзя: там ваша шашка.'},
+ {c:'w',d:[6,2],m:[[16,10],[10,8]],t:'Редкий случай, когда голову пропускаем: оба кубика дают третий пункт подряд. 10, 9, 8!'},
+ {c:'b',d:[4,3],bad:[12,8],m:[[21,17],[17,14]],t:'Выпало 4 и 3, а голова стоит. Соперник тратит ходы не там, где хочет.'},
+ {c:'w',d:[5,3],m:[[24,19],[19,16]],t:'Забор не трогаем. Снимаем с головы и готовим следующего строителя.'},
+ {c:'b',d:[1,1],m:[[12,11],[14,13]],t:'Дубль, но сыграть соперник может только две единицы из четырёх.'},
+ {c:'w',d:[6,3],m:[[16,10],[10,7]],t:'Четвёртый пункт подряд: 10, 9, 8, 7. За ним заперто 13 чужих шашек.',hl:[]},
+ {t:'План сработал. Дальше закрываем 6, а ходим запасными шашками с 24, 22 и 20.',hl:[6]}]},
+roll:{w:{11:1,10:1,9:1,8:1,7:1,6:1,4:3,3:2,2:1,17:1,16:1,14:1},b:{12:7,1:1,24:1,21:2,19:1,18:3},s:[
+ {t:'Забор 11–6 стоит, за ним 7 чужих шашек. Сзади три ваши запасные: 17, 16 и 14.',hl:[17,16,14]},
+ {c:'w',d:[3,2],m:[[17,14],[16,14]],t:'Сначала ходят запасные. Забор цел, и вы подтянули самых дальних.'},
+ {c:'b',d:[5,4],bad:[12,7],m:[[1,20],[24,20]],t:'Соперник теряет силы на других шашках.'},
+ {c:'w',d:[6,4],m:[[11,5],[14,10]],t:'Выпала 6. Задняя шашка забора перепрыгивает вперёд: 11 → 5. Забор теперь 10–5, всё ещё шесть!'},
+ {c:'b',d:[3,2],bad:[12,9],m:[[21,18],[20,18]],t:'С головы на 3 и 2 сопернику по-прежнему не выйти.'},
+ {c:'w',d:[6,5],m:[[10,4],[14,9]],t:'Лишнюю шашку с 10 отправляем домой, ещё одну сзади подтягиваем. Забор «катится» к дому вместе с вами.'}]},
+save:{w:{24:11,15:1,9:1,16:1,14:1},b:{20:1,19:1,12:10,3:1,2:1,1:1},s:[
+ {c:'w',d:[6,3],t:'Соперник делает то же самое с вами: занял 20 и 19. Если он встанет ещё и на 18, ваши 4, 5 и 6 с головы закроются.',hl:[18]},
+ {c:'w',d:[6,3],m:[[24,18],[16,13]],t:'Занимаем 18 сами. Чужой забор уже не вырастет, и голова уменьшилась.'},
+ {t:'Правило: у своей головы не отдаём сопернику три пункта подряд. Это важнее атаки.',hl:[23,22,21]}]}};
+const Z=[
+ {n:'Ваш старт',p:'24–19',a:24,b:19,v:'Держим пару пунктов',t:'Нужен для защиты: чтобы соперник не запер вашу голову. Но это тыл, отсюда всё равно придётся уходить, поэтому всю армию здесь не строим.'},
+ {n:'Следующая секция',p:'18–13',a:18,b:13,v:'Перевалочная база',t:'Это дом соперника, он придёт сюда только в конце. Ранний забор здесь почти никого не держит. Ставьте сюда шашки, чтобы следующим кубиком прыгнуть к его голове. Удобнее 17–13: с 18 шестёрка упирается прямо в его голову.'},
+ {n:'У головы соперника',p:'12–7',a:11,b:7,v:'Главное место для забора',t:'Здесь ваш забор держит почти всю его армию сразу. Самые ценные пункты: 8, 7 и 6. Они отнимают у его головы ходы на 4, 5 и 6.'},
+ {n:'Ваш дом',p:'6–1',a:6,b:1,v:'Сюда забор переезжает',t:'Соперник проходит ваш дом сразу после своего старта. Поэтому забор здесь и мешает ему, и уже стоит на месте: разбирать не нужно, отсюда шашки снимаются.'}];
+/*END*/
+{
+const $=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)];
+const H=460,L=14,CW=44,FR=26,PH=172;
+const col=p=>p<=12?12-p:p-13,X=p=>L+col(p)*CW+22+(col(p)>5?28:0),up=p=>p>12;
+let uid=0;
+function field(){
+ let s=`<rect width="636" height="${H}" fill="var(--frame)"/><rect x="${L}" y="${FR}" width="264" height="${H-2*FR}" rx="8" fill="var(--field)"/><rect x="${L+292}" y="${FR}" width="264" height="${H-2*FR}" rx="8" fill="var(--field)"/><rect x="582" y="${FR}" width="42" height="190" rx="10" fill="var(--slot)"/><rect x="582" y="${H-FR-190}" width="42" height="190" rx="10" fill="var(--slot)"/>`;
+ for(let p=1;p<=24;p++){const x=X(p),a=up(p)?FR:H-FR,b=up(p)?FR+PH:H-FR-PH;
+  s+=`<path d="M${x-18} ${a}H${x+18}L${x} ${b}Z" stroke-width="4" stroke-linejoin="round" stroke="var(--p${p%2+1})" fill="var(--p${p%2+1})"/><text x="${x}" y="${up(p)?19:H-7}" text-anchor="middle" font-size="17" font-weight="600" fill="var(--num)" font-family="Onest,sans-serif">${p}</text>`}
+ return s}
+const pips={1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+const die=(n,x,c)=>`<g transform="translate(${x} 209)"><rect width="42" height="42" rx="9" fill="${c=='w'?'#fff':'#2a322e'}" stroke="${c=='w'?'#cdbda3':'#2a322e'}" stroke-width="1.5"/>${pips[n].map(i=>`<circle cx="${10+i%3*11}" cy="${10+(i/3|0)*11}" r="4" fill="${c=='w'?'#2a322e':'#fff'}"/>`).join('')}</g>`;
+class Board{
+ constructor(el,mode,sc){this.el=el;this.mode=mode;this.id=++uid;this.run=0;
+  el.innerHTML=`<svg viewBox="0 0 636 ${H}" role="img" aria-label="Доска для нард"><defs>${[['a','var(--arr)'],['r','var(--no)']].map(([k,c])=>`<marker id="${k}${this.id}" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="${c}"/></marker>`).join('')}</defs>${field()}<g class="pt"></g><g class="cs"></g><g class="ar"></g><g class="nm" pointer-events="none"></g><g class="dc"></g></svg>`;
+  this.set(sc)}
+ set(sc){this.ck=[];for(const c of'wb'){for(const p in sc[c])for(let i=0;i<sc[c][p];i++)this.ck.push({c,l:p=='B'?'B':+p,o:this.ck.length});for(let i=0;i<(sc[c+'o']||0);i++)this.ck.push({c,l:'O',o:this.ck.length})}
+  this.n=100;$('.cs',this.el).innerHTML=this.ck.map(k=>`<g class="ck"><circle r="19.5" fill="${k.c=='w'?'#fff':'#2a322e'}" stroke="${k.c=='w'?'#c3b08f':'#1c2420'}" stroke-width="1.5"/><circle r="12" fill="${k.c=='w'?'#f4efe6':'#3b4640'}"/></g>`).join('');this.draw()}
+ at(c,l,i=0,n=1){if(l=='B')return[L+278,c=='w'?H-150-i*30:150+i*30];if(l=='O')return[603,c=='w'?H-48-i*10:48+i*10];
+  const st=Math.min(36,(PH-20)/Math.max(1,n-1)),y=FR+20+i*st;return[X(l),up(l)?y:H-y]}
+ draw(){const g={},els=$$('.ck',this.el);this.ck.forEach((k,i)=>(g[k.c+k.l]??=[]).push(i));let nm='';
+  for(const key in g){const a=g[key].sort((x,y)=>this.ck[x].o-this.ck[y].o),c=key[0],l=this.ck[a[0]].l;
+   a.forEach((i,j)=>{const[x,y]=this.at(c,l,j,a.length);els[i].setAttribute('style',`transform:translate(${x}px,${y}px)`);});
+   if(a.length>5||l=='O'){const[x,y]=this.at(c,l,a.length-1,a.length);nm+=`<text x="${x}" y="${y+7}" text-anchor="middle" font-size="21" font-weight="700" font-family="Onest,sans-serif" fill="${c=='w'?'#2a332e':'#fff'}">${a.length}</text>`}}
+  const cs=$('.cs',this.el);if(this.top){cs.append(this.top)}
+  $('.nm',this.el).innerHTML=nm}
+ mv(c,[f,t]){const own=this.ck.map((k,i)=>[k,i]).filter(([k])=>k.c==c&&k.l===f).sort((a,b)=>b[0].o-a[0].o)[0];if(!own)return;
+  if(this.mode=='short'&&t!='O'){const e=this.ck.filter(k=>k.c!=c&&k.l===t);if(e.length==1){e[0].l='B';e[0].o=this.n++}}
+  own[0].l=t;own[0].o=this.n++;this.draw()}
+ mid(c,l){const[x,y]=this.at(c,l);return typeof l=='number'?[x,up(l)?FR+120:H-FR-120]:[x,y]}
+ arrow(c,[f,t],bad){const[a,b]=this.mid(c,f),[x,y]=this.mid(c,t),same=Math.abs(b-y)<60,qx=(a+x)/2,qy=same?(b<230?b+75:b-75):(b+y)/2;
+  const d=`M${a} ${b}Q${qx} ${qy} ${x} ${y}`,mx=(a+2*qx+x)/4,my=(b+2*qy+y)/4;
+  return`<path d="${d}" fill="none" stroke="var(--halo)" stroke-width="11" stroke-linecap="round" opacity=".75"/><path d="${d}" fill="none" stroke="${bad?'var(--no)':'var(--arr)'}" stroke-width="6" stroke-linecap="round" ${bad?'stroke-dasharray="3 11"':''} marker-end="url(#${bad?'r':'a'}${this.id})"/>${bad?`<g transform="translate(${mx} ${my})"><circle r="15" fill="#c4424f" stroke="#fff" stroke-width="2"/><path d="M-6 -6L6 6M6 -6L-6 6" stroke="#fff" stroke-width="4" stroke-linecap="round"/></g>`:''}`}
+ deco(s){let p='';for(const h of s.hl||[]){const x=X(h);p+=`<path d="M${x-20} ${up(h)?FR:H-FR}h40L${x} ${up(h)?FR+PH:H-FR-PH}Z" fill="var(--hot)" stroke="var(--hot)" stroke-width="3" stroke-linejoin="round"/>`}$('.pt',this.el).innerHTML=p;
+  let a='';if(s.path){const lo=this.mode=='long',c=s.path;const d=c=='w'?'M556 214H60Q34 214 34 230T60 247H548':lo?'M34 247H530Q556 247 556 230T530 214H42':'M556 247H60Q34 247 34 230T60 214H548';
+   a=`<path d="${d}" fill="none" stroke="var(--halo)" stroke-width="13" stroke-linecap="round"/><path d="${d}" fill="none" stroke="var(--arr)" stroke-width="6" marker-end="url(#a${this.id})"/>`}
+  if(s.bad)a+=this.arrow(s.c||'w',s.bad,1);$('.ar',this.el).innerHTML=a;
+  $('.dc',this.el).innerHTML=s.d?s.d.map((n,i)=>die(n,(s.c=='b'?96:388)+i*52,s.c||'w')).join(''):''}
+ async play(s,fast){const r=++this.run;this.deco(s);const ms=s.m||[];
+  for(const m of ms){if(!fast){await new Promise(f=>setTimeout(f,350));if(r!=this.run)return}
+   $('.ar',this.el).insertAdjacentHTML('beforeend',this.arrow(s.c||'w',m));this.mv(s.c||'w',m);
+   if(!fast){await new Promise(f=>setTimeout(f,450));if(r!=this.run)return}}}
+}
+function scene(el,mode,sc){
+ el.innerHTML='<div class="bd"></div><div class="cap" aria-live="polite"></div><div class="ctl"><button class="prev">Назад</button><button class="next"></button><span></span></div>';
+ const b=new Board($('.bd',el),mode,sc),N=sc.s.length;let i=0;
+ const go=(k,anim)=>{b.run++;b.set(sc);for(let j=0;j<k;j++)for(const m of sc.s[j].m||[])b.mv(sc.s[j].c||'w',m);
+  i=k;b.play(sc.s[k],!anim);$('.cap',el).textContent=sc.s[k].t;$('.prev',el).disabled=!k;$('.next',el).textContent=k==N-1?'Сначала':'Дальше';$('.ctl span',el).textContent=`Шаг ${k+1} из ${N}`};
+ $('.prev',el).onclick=()=>go(i-1,1);$('.next',el).onclick=()=>go(i==N-1?0:i+1,1);go(0,0);
+ return b}
+const links=$$('nav a');let cur;
+const spy=()=>{let a;for(const l of links){const e=document.getElementById(l.hash.slice(1));if(e&&e.getBoundingClientRect().top<innerHeight*.35)a=l}
+ if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)a=links.at(-1);
+ if(a==cur)return;cur=a;links.forEach(l=>l.classList.toggle('on',l==a));const n=$('nav');n.scrollTo({left:a?a.offsetLeft-n.clientWidth/2+a.offsetWidth/2:0})};
+addEventListener('scroll',spy,{passive:true});spy();
+
+$$('.scene[data-s]').forEach(e=>scene(e,'long',S[e.dataset.s]));
+const zb=new Board($('#zb'),'long',{w:{24:15},b:{12:15}});
+$('#zs').innerHTML=Z.map((z,i)=>`<button id="z${i}" aria-pressed="false"><b>${z.n}</b><span>${z.p}</span></button>`).join('');
+const pick=i=>{const z=Z[i],h=[];for(let p=z.a;p>=z.b;p--)h.push(p);zb.deco({hl:h});$$('#zs button').forEach((b,j)=>b.setAttribute('aria-pressed',j==i));$('#zv').innerHTML=`<b>${z.v}</b><p>${z.t}</p>`};
+$$('#zs button').forEach((b,i)=>b.onclick=()=>pick(i));pick(2);
+const bars=(q,a)=>$(q).innerHTML=a.map(([n,v,t,bad])=>`<div class="${bad?'bad':''}"><span>${n}<b>${t}</b></span><i style="width:${v}%"></i></div>`).join('');
+bars('#s1',[['Прибежали и строят забор',48.6,'49% побед'],['Прибежали, а забор почти не строят',38.3,'38% побед',1]]);
+bars('#s2',[['Забор стоит, задние подтягиваются',49.5,'48–51%'],['Забор держим до последнего',45,'44–46%',1],['Только тянем задних, забор не важен',41.5,'39–44%',1],['Задних бросаем, бегут передние',35.5,'34–38%',1]]);
+}
+</script></body></html>

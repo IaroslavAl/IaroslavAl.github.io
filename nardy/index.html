@@ -28,12 +28,13 @@ p{margin:0}button{font:inherit;color:inherit;cursor:pointer;min-height:44px;bord
 .pick button{background:none;border-radius:12px;padding:9px 12px;line-height:1.3;color:var(--soft);transition:background .2s}
 .pick b{display:block;font-size:17px;color:var(--ink)}.pick span{font-size:14px}
 .pick [aria-pressed=true]{background:light-dark(#fff,#46534c);box-shadow:0 1px 4px #1f2a2522}
+.plan{display:block;background:var(--btn);color:var(--onbtn);text-decoration:none;border-radius:18px;padding:13px 18px;line-height:1.35}.plan b{display:block}.plan span{font-size:15px;opacity:.9}
 .stages{display:grid;background:var(--card);border-radius:18px;overflow:hidden}
 .stages a{color:var(--ink);text-decoration:none;display:grid;grid-template-columns:minmax(0,1fr) 10px;gap:2px 12px;padding:12px 18px;align-items:center;line-height:1.35}
 .stages a+a{border-top:1px solid var(--line)}.stages a span{color:var(--soft);font-size:15px;grid-column:1}
 .stages a::after{content:"";width:8px;height:8px;border:solid var(--soft);border-width:2px 2px 0 0;transform:rotate(45deg);grid-area:1/2/3/3}
 .stages a:hover{background:var(--fill)}
-@media(max-width:859px){#top{gap:18px}#top>.txt{display:contents}#top h1{order:0}#top .lead{order:1;margin-top:-8px}#top .pick{order:2}#top>.scene{order:3}#top .now{order:4;margin-top:10px}}
+@media(max-width:859px){#top{gap:18px}#top>.txt{display:contents}#top h1{order:0}#top .lead{order:1;margin-top:-8px}#top .pick{order:2}#top>.scene{order:3}#top .plan{order:4;margin-top:6px}#top .now{order:5;margin-top:6px}}
 nav{position:sticky;top:8px;z-index:5;width:fit-content;max-width:calc(100% - 16px);margin:0 auto;display:flex;gap:2px;overflow-x:auto;padding:4px;border-radius:99px;background:color-mix(in srgb,var(--card) 88%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 2px 14px #1f2a251f;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
 nav a{flex:none;color:var(--soft);text-decoration:none;padding:10px 14px;font-size:15px;font-weight:500;border-radius:99px;min-height:44px}nav a:hover{color:var(--ink)}nav a.on{background:var(--btn);color:var(--onbtn)}
@@ -77,6 +78,7 @@ ol.q b{display:block;color:var(--ink)}
    <button id="m-long" data-m="long"><b>Длинные</b><span>Проще, для начала</span></button>
    <button id="m-short" data-m="short"><b>Короткие</b><span>Шашки можно бить</span></button>
   </div>
+  <a class="plan" href="plan/"><b>Готовый план на партию</b><span>Где ставить забор и как вести шашки домой в длинных нардах</span></a>
   <div class="now"><p style="margin-bottom:10px"><b>Уже играете? Где вы сейчас:</b></p><div class="stages" id="stages"></div></div>
  </div>
  <div class="scene" data-s="setup"></div>
@@ -131,7 +133,7 @@ long:{
    {c:'w',d:[6,2],t:'У чёрных 8 шашек на голове. Перед ними стоят ваши: 11, 10, 9, 8 и 6. Где дырка?',hl:[7]},
    {c:'w',d:[6,2],m:[[13,7],[16,14]],t:'Шестёрка закрывает дырку на 7. Забор из шести готов!'},
    {c:'b',d:[5,3],bad:[12,7],m:[[4,23],[23,20]],t:'Восемь чёрных шашек заперты. Соперник тратит броски на остальные и портит свою позицию.'},
-   {t:'Теперь держите забор, а ходите запасными шашками. Когда запасных ходов не останется, открывайте его с дальнего от чёрных края: с пункта 6.',hl:[24,17,16,14]}]},
+   {t:'Теперь держите забор, а ходите запасными шашками. Выпала 6 — перекиньте 11 → 5: забор сдвинется к дому, но останется целым.',hl:[24,17,16,14,11,5]}]},
   finish:{w:{9:1,6:4,5:4,4:3,3:2,2:1},b:{18:3,17:3,16:3,15:2,14:2,21:1,20:1},s:[
    {c:'w',d:[3,2],t:'Одна белая ещё не дома. Выпало 3 и 2. Как не потерять ни очка?',hl:[9]},
    {c:'w',d:[3,2],bad:[9,4],t:'Плохо: пройти ею оба хода, с 9 на 4. Шашка дома, но ничего не снято.'},
@@ -141,7 +143,7 @@ long:{
  move:['Кубики складывать не обязательно: каждый — отдельный ход.','Шашки ходят только вперёд, назад нельзя.','Если можно сыграть оба числа, играем оба. Если только одно из двух — берём большее.','Ходить некуда — ход пропускается.'],
  rules:[['r1','С головы — по одной','Голова — ваша главная забота. Пока она большая, половина армии спит.'],['r2','Чужая шашка — стена','В длинных нардах никого не бьют. Кто первым занял пункт, тот там и хозяин.'],['r3','Забор из шести','Самое сильное оружие. Даже 4–5 пунктов подряд уже сильно мешают.']],
  st:{
-  start:{h:'Начало: разбираем голову',here:'Вы здесь, пока на голове больше 5–6 шашек.',goal:'Цель: <b>вывести шашки с головы и поставить их рядом друг с другом.</b>',q:[['Могу снять шашку с головы?','Почти всегда снимаю. Это ход номер один.'],['Могу встать на новый пункт рядом со своими?','Два, три, четыре подряд — будущий забор. Стопка на одном пункте почти бесполезна.'],['Останется ли мне куда пойти на 6 и 5 в следующий раз?','Большие числа застревают первыми. Оставляю для них свободные места.']],err:'убежать вперёд одной шашкой, пока голова стоит.'},
+  start:{h:'Начало: разбираем голову',here:'Вы здесь, пока на голове больше 5–6 шашек.',goal:'Цель: <b>вывести шашки с головы и поставить их рядом друг с другом.</b>',q:[['Могу снять шашку с головы?','Почти всегда снимаю. Это ход номер один.'],['Могу встать на новый пункт рядом со своими?','Два, три, четыре подряд — будущий забор. Стопка на одном пункте почти бесполезна.'],['Останется ли мне куда пойти на 6 и 5 в следующий раз?','Большие числа застревают первыми. Оставляю для них свободные места.']],err:'тратить оба кубика на одного бегуна, пока голова стоит. Один кубик — голове, второй — бегуну.'},
   middle:{h:'Середина: мешаем и не застреваем',here:'Вы здесь, когда голова почти разобрана и шашки обоих цветов перемешались.',goal:'Цель: <b>построить забор перед чужими шашками и сохранить себе запасные ходы.</b>',q:[['Где чужие шашки, которым ещё идти мимо меня?','Перед ними и строю забор. Позади них он никому не мешает.'],['Какое число закроет дырку в моём заборе?','Если оно выпало, закрываю. Если нет, ставлю шашку за 1–6 пунктов до дырки.'],['Есть ход, который не ломает забор?','Сначала хожу запасными шашками.'],['Меня самого не запирают?','Если перед моими шашками уже 4 чужих пункта подряд, вывожу своих сейчас.']],err:'сломать забор ради красивого длинного хода.'},
   finish:{h:'Финиш: гонка домой',here:'Вы здесь, когда соперник больше не мешает пройти.',goal:'Цель: <b>не потерять ни одного очка на кубиках.</b>',q:[['Все ли мои шашки дома?','Нет — завожу отстающих. Хватит и пункта 6, вглубь не спешу.'],['Могу одним кубиком завести, а другим уже снять?','Это лучший ход финиша.'],['Все дома: могу снять две?','Снимаю две. Снять шашку почти всегда лучше, чем двигать её внутри дома.'],['Не могу снять?','Двигаю шашку на пустой пункт, чтобы разные числа снова работали.']],err:'двигать шашки внутри дома, пока остальные ещё в пути.'}},
  quiz:[
